@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UFO és Földönkívüliek Portál</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter, sans-serif;background:#070b16;color:#e6e9f2;line-height:1.6;overflow-x:hidden}
+
+/* animated stars */
+body:before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background-image:radial-gradient(white 1px, transparent 1px);
+background-size:40px 40px;
+animation:stars 120s linear infinite;
+opacity:.15;
+z-index:-1;
+}
+
+@keyframes stars{
+from{transform:translateY(0)}
+to{transform:translateY(-1000px)}
+}
+
+header{padding:70px 20px;text-align:center;background:linear-gradient(180deg,#0e1426,#070b16)}
+header h1{font-size:42px;font-weight:600;margin-bottom:10px}
+header p{opacity:.8}
+
+nav{display:flex;justify-content:center;gap:25px;padding:15px;background:#0f1424;position:sticky;top:0;z-index:10}
+nav a{color:#e6e9f2;text-decoration:none;font-weight:500;opacity:.85}
+nav a:hover{opacity:1}
+
+.container{max-width:1100px;margin:auto;padding:40px 20px}
+section{margin-bottom:70px}
+h2{margin-bottom:18px;font-size:30px}
+p{margin-bottom:15px;opacity:.9}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#11172a;padding:20px;border-radius:14px;transition:.2s}
+.card:hover{transform:translateY(-5px)}
+.card h3{margin-bottom:10px}
+
+.timeline{border-left:2px solid #2a3355;padding-left:20px}
+.timeline-item{margin-bottom:25px}
+
+input{
+padding:10px;
+border-radius:8px;
+border:none;
+margin-bottom:20px;
+width:100%;
+max-width:400px
+}
+
+.map{
+width:100%;
+height:400px;
+border-radius:14px;
+border:none;
+}
+
+.news article{
+background:#11172a;
+padding:18px;
+border-radius:12px;
+margin-bottom:15px
+}
+
+footer{text-align:center;padding:30px;background:#0f1424;font-size:14px;opacity:.7}
+</style>
+</head>
+<body>
+
+<header>
+<h1>UFO és Földönkívüliek</h1>
+<p>Modern információs portál UFO észlelésekről, kutatásokról és az idegen élet lehetőségéről</p>
+</header>
+
+<nav>
+<a href="#ufo">Mi az UFO?</a>
+<a href="#eszlelesek">Észlelések</a>
+<a href="#timeline">Idővonal</a>
+<a href="#terkep">Térkép</a>
+<a href="#hirek">Űr hírek</a>
+</nav>
+
+<div class="container">
+
+<section id="ufo">
+<h2>Mi az UFO?</h2>
+<p>Az UFO (Unidentified Flying Object) jelentése: azonosítatlan repülő tárgy. Olyan jelenségek, amelyeket az észlelő nem tud azonnal azonosítani.</p>
+<p>A modern tudomány inkább az UAP (Unidentified Aerial Phenomena) kifejezést használja. Ez minden megmagyarázatlan légi jelenséget magában foglal.</p>
+<p>Az esetek nagy része később természetes vagy emberi eredetű jelenségnek bizonyul, de néhány továbbra is megmagyarázatlan marad.</p>
+</section>
+
+<section id="eszlelesek">
+<h2>Híres UFO észlelések</h2>
+
+<input id="search" placeholder="Keresés észlelésre...">
+
+<div class="card-grid" id="cases">
+
+<div class="card">
+<h3>Roswell incidens (1947)</h3>
+<p>Az egyik legismertebb UFO eset. Egy feltételezett repülő tárgy zuhant le az USA-ban. A hadsereg később időjárási ballonként magyarázta.</p>
+</div>
+
+<div class="card">
+<h3>Phoenix Lights (1997)</h3>
+<p>Több ezer ember látott hatalmas V alakú fényeket Arizona felett.</p>
+</div>
+
+<div class="card">
+<h3>Nimitz incidens (2004)</h3>
+<p>Amerikai pilóták Tic-Tac alakú objektumot észleltek extrém sebességgel.</p>
+</div>
+
+<div class="card">
+<h3>Belgian UFO wave (1989)</h3>
+<p>Háromszög alakú UFO-k sorozatos észlelése Belgium felett.</p>
+</div>
+
+</div>
+</section>
+
+<section id="timeline">
+<h2>Híres UFO események idővonala</h2>
+
+<div class="timeline">
+<div class="timeline-item"><strong>1947</strong> – Roswell incidens</div>
+<div class="timeline-item"><strong>1961</strong> – Betty és Barney Hill állítólagos elrablása</div>
+<div class="timeline-item"><strong>1989</strong> – Belgiumi UFO hullám</div>
+<div class="timeline-item"><strong>1997</strong> – Phoenix Lights</div>
+<div class="timeline-item"><strong>2004</strong> – USS Nimitz UAP találkozás</div>
+<div class="timeline-item"><strong>2021</strong> – Pentagon UAP jelentés</div>
+</div>
+
+</section>
+
+<section id="terkep">
+<h2>UFO észlelések térképe</h2>
+<iframe class="map" src="https://maps.google.com/maps?q=area%2051&t=&z=4&ie=UTF8&iwloc=&output=embed"></iframe>
+</section>
+
+<section id="hirek">
+<h2>Friss űrkutatási hírek</h2>
+<div id="news" class="news"></div>
+</section>
+
+</div>
+
+<footer>
+UFO információs portál – oktatási és ismeretterjesztő célra
+</footer>
+
+<script>
+
+// kereső
+const search = document.getElementById('search');
+search.addEventListener('keyup',()=>{
+
+const filter = search.value.toLowerCase();
+const cards = document.querySelectorAll('#cases .card');
+
+cards.forEach(card=>{
+const text = card.innerText.toLowerCase();
+card.style.display = text.includes(filter) ? 'block':'none';
+});
+
+});
+
+// hírek API
+fetch('https://api.spaceflightnewsapi.net/v4/articles/?limit=3')
+.then(res=>res.json())
+.then(data=>{
+
+const container=document.getElementById('news');
+
+data.results.forEach(article=>{
+
+const el=document.createElement('article');
+el.innerHTML=`
+<h3>${article.title}</h3>
+<p>${article.summary}</p>
+<a href="${article.url}" target="_blank">Olvasd tovább</a>
+`;
+
+container.appendChild(el);
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
